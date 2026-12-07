@@ -191,6 +191,21 @@ def test_deepglobe_land_is_image_level_multiclass_with_unknown_ignored():
     assert _rankseg_output_mode(spec, "RMA") == "multiclass"
 
 
+def test_deepglobe_void_pixels_are_excluded_from_scores():
+    spec = REGISTRY["deepglobe_land"]
+    assert spec.num_classes == 6
+    assert spec.ignore_index == 6
+    assert _rankseg_output_mode(spec, "RMA") == "multiclass"
+    acc = ConfusionAccumulator(
+        num_classes=spec.num_classes,
+        output_mode=spec.output_mode,
+        ignore_index=spec.ignore_index,
+    )
+    acc.update(torch.tensor([[[0, 1, 5]]]), torch.tensor([[[0, 1, 6]]]))
+    assert acc.summary()["mDice"] == pytest.approx(1.0)
+    assert acc.summary()["active_per_class"].sum() == 2
+
+
 def test_regular_binary_multiclass_rma_keeps_multiclass_semantics():
     spec = DatasetSpec(
         name="binary-macro",

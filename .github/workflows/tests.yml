@@ -26,7 +26,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -e ".[dev]" "rankseg==0.0.7"
+          python -m pip install -e ".[dev]" "rankseg==0.0.9"
       - name: Install optional nnU-Net dependencies
         if: matrix.suite == 'nnunet'
         run: python -m pip install -e ".[nnunet]"

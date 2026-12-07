@@ -6,7 +6,7 @@ probabilities, MONAI Bundles, nnU-Net, and TIAToolbox.
 
 | Benchmark | What it evaluates | Start here |
 | :--- | :--- | :--- |
-| **Quick** | Hosted probabilities: VOC, Cityscapes, ADE20K, KiTS, LiTS, and DeepGlobe Land | [Guide and results](docs/quick/README.md) |
+| **Quick** | Hosted probabilities: VOC, Cityscapes, ADE20K, KiTS, LiTS, and DeepGlobe Land | [Coverage and guide](docs/quick/README.md) |
 | **MONAI** | Complete Model Zoo Bundle inference on pancreas and prostate test cohorts | [Results and reproduction](#monai-complete-model-zoo-bundle-evaluation) |
 | **nnU-Net** | 16 datasets and 2,181 cases, with OOF or independent-test evaluation | [Results and evidence](#nnu-net-systematic-medical-benchmark) |
 | **TIAToolbox** | Pretrained nucleus and tissue segmentation models on CoNSeP, Kumar, and BCSS | [Results and reproduction](#tiatoolbox-nucleus-and-tissue-segmentation) |
@@ -18,10 +18,10 @@ Requires **Python 3.10+**. From a fresh environment:
 ```bash
 git clone https://github.com/rankseg/rankseg-benchmark.git
 cd rankseg-benchmark
-python -m pip install -e . "rankseg==0.0.7"
+python -m pip install -e . "rankseg==0.0.9"
 
 # Five-image smoke run; downloads pre-computed probabilities.
-rankseg-bench quick --dataset pascal_voc --limit 5 --device cpu
+rankseg-bench quick --dataset pascal_voc --limit 5 --device cpu --safe-screening
 ```
 
 The report includes Dice, IoU, and decoder latency. No checkpoint download or
@@ -34,12 +34,20 @@ Run a short comparison or evaluate all hosted inputs:
 
 ```bash
 rankseg-bench quick --list-datasets
-rankseg-bench quick --dataset ade20k --metric dice --per-class --json results_ade20k.json
+rankseg-bench quick --dataset ade20k --metric dice --safe-screening --per-class --json results_ade20k.json
 ```
+
+Hosted data includes **1,449 VOC images, 500 Cityscapes images, 2,000 ADE20K
+images, 5,712 KiTS slices (210 cases), 7,190 LiTS slices (118 cases), and
+163 DeepGlobe images**.
+The earlier 100-image screening subsets are separate from these complete
+hosted inputs. Medical inputs contain selected tumor slices; DeepGlobe's
+split provenance still needs verification.
+[Coverage and evaluation details](docs/quick/README.md#hosted-data-coverage).
 
 Recorded **0.0.6** results: Dice gains of **+0.44 pp** on VOC, **+0.61 pp** on
 Cityscapes, **+0.93 pp** on ADE20K, and **+2.37 pp** on KiTS. These are historical
-results, not a newly rerun 0.0.7 benchmark. KiTS uses slice → case → fold averaging,
+results, not a newly rerun 0.0.9 benchmark. KiTS uses slice → case → fold averaging,
 not whole-volume Dice. [Full metrics and protocol](docs/quick/REFERENCE_0.0.6.md).
 
 ## MONAI: complete Model Zoo Bundle evaluation

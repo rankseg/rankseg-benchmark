@@ -154,7 +154,7 @@ REGISTRY: dict[str, DatasetSpec] = {
         case_id_key="case_id",
         rankseg_channels=(1,),
         evaluation_class_ids=(1,),
-        description="KiTS, 5-fold case-level evaluation from slice predictions.",
+        description="KiTS, 5-fold case-level evaluation of stored tumor-containing slices.",
     ),
     "lits": DatasetSpec(
         name="lits",
@@ -169,7 +169,8 @@ REGISTRY: dict[str, DatasetSpec] = {
         case_id_key="case_id",
         rankseg_channels=(1,),
         evaluation_class_ids=(1,),
-        description="LiTS, 5-fold case-level evaluation from slice predictions.",
+        class_names=("background", "tumor"),
+        description="LiTS, 5-fold case-level evaluation of stored tumor-containing slices.",
     ),
     "deepglobe_land": DatasetSpec(
         name="deepglobe_land",
@@ -179,7 +180,8 @@ REGISTRY: dict[str, DatasetSpec] = {
         num_classes=6,
         output_mode="multiclass",
         ignore_index=6,
-        description="DeepGlobe Land Cover, precomputed probabilities.",
+        class_names=("urban", "agriculture", "rangeland", "forest", "water", "barren"),
+        description="DeepGlobe land cover, hosted 163-image cohort; original split not verified.",
     ),
     "monai_btcv_swin_v058_msd_pancreas": DatasetSpec(
         name="monai_btcv_swin_v058_msd_pancreas",
